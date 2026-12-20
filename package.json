@@ -42,5 +42,10 @@
     "typecheck": "tsc",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true
   }
 }

@@ -1,0 +1,62 @@
+# Mediateka API: product requirements
+
+## Product
+
+Mediateka is a REST API that lets a person keep a private list of books, movies, series and games. The person records what they plan to consume, what they are consuming now, and what they finished, with a rating for finished items. There is no frontend: clients use `curl` or any HTTP client. It is a learning project; all data is fictional.
+
+## Users
+
+- One kind of user: a registered person who manages their own list.
+- Each user sees and changes only their own items. There are no roles, admins or shared lists.
+
+## Features
+
+- **Account:** register with email and password, log in, log out, see the current user. A session cookie keeps the user logged in.
+- **Media list:** create, read, update and delete items. Each item has a title, a type, a status, a rating and a completion date.
+- **Browsing:** list one's own items, newest first, with an optional status filter and pages.
+
+## Business rules
+
+### Media items
+
+1. Type is one of `book`, `movie`, `series`, `game`.
+2. Status is one of `planned`, `in_progress`, `completed`. The default is `planned`.
+3. Title is required: 1 to 100 characters after trimming spaces.
+4. Duplicate titles are allowed, also with the same type. _(confirmed by the product owner)_
+5. Rating is a whole number from 1 to 5.
+6. Only a completed item can have a rating. A rating on any other status is rejected with 400.
+7. A rating is optional on a completed item. A client cannot clear it with `rating: null`; the only way to remove it is to change the status. _(confirmed by the product owner)_
+8. Only the server sets the completion date: the moment the item becomes completed. A client cannot send it. Completing an item again sets a new date. _(confirmed by the product owner)_
+9. Any status change is allowed, in any direction. Leaving `completed` clears the rating and the completion date without a warning. _(confirmed by the product owner)_
+10. An update must change at least one field.
+11. A user can read, change or delete only their own items. Another user's item answers 404, as if it does not exist.
+
+### List
+
+12. Items are sorted by creation time, newest first.
+13. Page size is 20 by default and at most 100. A page past the end returns an empty list.
+
+### Accounts and sessions
+
+14. Email must be valid and unique. It is stored in lower case.
+15. Password has at least 8 characters.
+16. A failed login gives the same answer for an unknown email and a wrong password.
+17. A session lasts 7 days from login and does not extend with use. Each login creates a new session. Logout ends the current session only.
+18. Deleting a user deletes their sessions and items.
+
+## Open questions
+
+These rules are not decided. The code has a current behaviour, shown in brackets; keep it until the product owner decides.
+
+1. Can the type of an item change after it is created? _(yes)_
+2. Is the 1-5 whole-number rating scale final? _(yes)_
+3. Is 100 characters the right title limit? Are any characters forbidden? _(100, none forbidden)_
+4. Are more list features needed: filter by type, title search, sort by rating, completion date or title? _(none)_
+5. Are 20 per page and a maximum of 100 the right values? _(yes)_
+6. Password rules beyond 8 characters, including a maximum length? _(none; bcrypt ignores bytes past 72)_
+7. Are email verification, password change or reset, and account deletion needed? _(none)_
+8. Session limits: how many per user, should use extend the lifetime, is "log out everywhere" needed? _(no limit, fixed 7 days, no)_
+9. Should another user's item return 404 or 403? _(404)_
+10. Should each type have its own fields, such as author, platform or season? _(no)_
+11. Are statistics or export needed, such as counts by status or a yearly summary? _(no)_
+12. Is the 400 error format `{ message, errors }` a fixed contract for clients? Which language should error messages use? _(this format, English)_
