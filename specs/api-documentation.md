@@ -1,6 +1,6 @@
 # API documentation
 
-ROADMAP task: API documentation. Status: in progress.
+ROADMAP task: API documentation. Status: done.
 
 ## Goal
 
@@ -10,12 +10,12 @@ A client developer learns the whole API from one place: an OpenAPI description i
 
 ### Page and file
 
-- `GET /docs` opens the Swagger UI page.
+- `GET /docs` opens the Swagger UI page: it redirects (301) to `/docs/`, because the page loads its files by relative URLs.
 - `GET /docs/openapi.yaml` returns the raw description file.
 - Both work in every `NODE_ENV` (`development`, `test`, `production`).
 - Both are public: no session is needed.
-- The page loads fully with no internet access: none of its files come from an outside server.
-- Any other path under `/docs`, such as `/docs/foo`, answers the usual 404 `{ "message": "Route not found" }`.
+- The page loads fully with no internet access: none of its files come from an outside server, and it makes no request to the Swagger validator.
+- Under `/docs` the server answers only the page, the description file and the files the page loads. Any other path, such as `/docs/foo` or a file of the Swagger UI package like `/docs/index.html`, answers the usual 404 `{ "message": "Route not found" }`.
 
 ### Trying requests
 
@@ -38,7 +38,7 @@ A client developer learns the whole API from one place: an OpenAPI description i
 
 ### Checks
 
-- `npm test` fails when a method and path pair exists in the routers but not in `docs/openapi.yaml`, or the other way round.
+- `npm test` fails when a method and path pair exists in the routers but not in `docs/openapi.yaml`, or the other way round. The test finds every router mounted in `app.ts` by itself, so a new router is checked too.
 - `npm test` fails when `docs/openapi.yaml` is not a valid OpenAPI description.
 
 ### Docs
@@ -72,6 +72,7 @@ A client developer learns the whole API from one place: an OpenAPI description i
 - API versions, such as a `/v1` prefix.
 - Generated client libraries.
 - Checks that compare request and response fields between the code and the description; the test compares method and path pairs only.
+- Routes made with `router.all()`: OpenAPI has no such method, so the route test skips them.
 - `GET /docs` and `GET /docs/openapi.yaml` themselves are not in the description, and the route test does not count them.
 - The 404 `{ "message": "Route not found" }` answer for a path that does not exist is not in the description.
 
