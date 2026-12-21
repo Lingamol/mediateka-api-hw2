@@ -35,14 +35,15 @@ Mediateka is a REST API that lets a person keep a private list of books, movies,
 
 12. Items are sorted by creation time, newest first. With `sort=rating` they are sorted by rating instead: highest first, or lowest first with `order=asc`. Items without a rating come last in both directions. Items with the same rating, and unrated items, are newest first. `order` without `sort` is ignored. An invalid, empty or differently cased value of `sort` or `order` answers 400. _(confirmed by the product owner)_
 13. Page size is 20 by default and at most 100. A page past the end returns an empty list.
+14. The list can be filtered by one type with `type`, such as `type=book`. It works together with the `status` filter, sort and pages; `totalItems` and `totalPages` count only the matching items. Without `type` the list holds all types. An invalid, empty, differently cased or repeated value of `type` answers 400. _(confirmed by the product owner)_
 
 ### Accounts and sessions
 
-14. Email must be valid and unique. It is stored in lower case.
-15. Password has at least 8 characters.
-16. A failed login gives the same answer for an unknown email and a wrong password.
-17. A session lasts 7 days from login and does not extend with use. Each login creates a new session. Logout ends the current session only.
-18. Deleting a user deletes their sessions and items.
+15. Email must be valid and unique. It is stored in lower case.
+16. Password has at least 8 characters.
+17. A failed login gives the same answer for an unknown email and a wrong password.
+18. A session lasts 7 days from login and does not extend with use. Each login creates a new session. Logout ends the current session only.
+19. Deleting a user deletes their sessions and items.
 
 ## Open questions
 
@@ -51,7 +52,7 @@ These rules are not decided. The code has a current behaviour, shown in brackets
 1. Can the type of an item change after it is created? _(yes)_
 2. Is the 1-5 whole-number rating scale final? _(yes)_
 3. Is 100 characters the right title limit? Are any characters forbidden? _(100, none forbidden)_
-4. Are more list features needed: filter by type, title search, sort by completion date or title? _(none)_
+4. Are more list features needed: title search, sort by completion date or title? _(none)_
 5. Are 20 per page and a maximum of 100 the right values? _(yes)_
 6. Password rules beyond 8 characters, including a maximum length? _(none; bcrypt ignores bytes past 72)_
 7. Are email verification, password change or reset, and account deletion needed? _(none)_

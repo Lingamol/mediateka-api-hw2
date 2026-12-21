@@ -29,6 +29,7 @@ export const updateMediaSchema = z
   });
 
 export const listMediaQuerySchema = z.object({
+  type: mediaTypeSchema.optional(),
   status: mediaStatusSchema.optional(),
   sort: z.literal("rating").optional(),
   // Used only together with `sort`; validated even without it.

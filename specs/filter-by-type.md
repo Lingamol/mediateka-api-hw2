@@ -1,6 +1,6 @@
 # Filter by type
 
-ROADMAP task: Filter the media list by type. Status: in progress.
+ROADMAP task: Filter the media list by type. Status: done.
 
 ## Goal
 
@@ -55,7 +55,9 @@ Confirmed by the product owner on 2026-12-21, unless a `PRD.md` rule is named.
 - `PRD.md` open question 1: whether the type of an item can change after it is created. It stays open.
 - The rest of `PRD.md` open question 4: title search and sort by completion date or title stay open.
 
-## Open questions
+## Decisions
 
-1. **`PRD.md` update:** should `PRD.md` get a list rule for the type filter, and should filter by type be removed from open question 4?
-2. **Response body:** does the response body of `GET /media` stay the same with `type`? _(assumed yes: same fields as today)_
+Confirmed by the product owner on 2026-12-21.
+
+1. **`PRD.md` update:** rule 14 records the type filter; filter by type is removed from open question 4.
+2. **Response body:** the response body of `GET /media` stays the same with `type`: same fields as today.
