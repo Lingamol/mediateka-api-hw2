@@ -5,6 +5,7 @@ REST API for a personal list of books, movies, series and games. Setup, scripts 
 ## Docs
 
 - `PRD.md`: product scope, business rules and open questions. Read it before you change what the API accepts, returns or stores, and before you add a feature.
+- `ROADMAP.md`: planned tasks in priority order. Read it before you pick the next task or add a feature.
 
 ## Reuse before you write
 
