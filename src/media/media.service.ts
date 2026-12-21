@@ -4,7 +4,7 @@ import { prisma } from "../db/prisma.ts";
 import { applyCompletionRule } from "./completion-rule.ts";
 import type {
   CreateMediaInput,
-  MediaStatusValue,
+  ListMediaQuery,
   UpdateMediaInput,
 } from "./media.schema.ts";
 
@@ -25,11 +25,10 @@ export type MediaItem = Prisma.MediaItemGetPayload<{
   select: typeof mediaSelect;
 }>;
 
-type ListParams = {
-  status?: MediaStatusValue;
-  page: number;
-  perPage: number;
-};
+type ListParams = Pick<
+  ListMediaQuery,
+  "status" | "sort" | "order" | "page" | "perPage"
+>;
 
 type MediaPage = {
   items: MediaItem[];
@@ -39,16 +38,37 @@ type MediaPage = {
   totalPages: number;
 };
 
+// Newest first; `id` breaks ties so that pages never overlap.
+const newestFirst = [
+  { createdAt: "desc" },
+  { id: "desc" },
+] satisfies Prisma.MediaItemOrderByWithRelationInput[];
+
+function listOrder({
+  sort,
+  order,
+}: Pick<
+  ListParams,
+  "sort" | "order"
+>): Prisma.MediaItemOrderByWithRelationInput[] {
+  // Without `sort`, `order` is ignored.
+  if (sort !== "rating") {
+    return newestFirst;
+  }
+  // Unrated items come last in both directions.
+  return [{ rating: { sort: order ?? "desc", nulls: "last" } }, ...newestFirst];
+}
+
 export async function list(
   userId: number,
-  { status, page, perPage }: ListParams,
+  { status, sort, order, page, perPage }: ListParams,
 ): Promise<MediaPage> {
   const where = { userId, status };
   const [items, totalItems] = await Promise.all([
     prisma.mediaItem.findMany({
       where,
       select: mediaSelect,
-      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      orderBy: listOrder({ sort, order }),
       skip: (page - 1) * perPage,
       take: perPage,
     }),

@@ -1,6 +1,6 @@
 # Sort by rating
 
-ROADMAP task: Sort the media list by rating. Status: in progress.
+ROADMAP task: Sort the media list by rating. Status: done.
 
 ## Goal
 
@@ -57,10 +57,12 @@ A user sees their best or worst rated items first in `GET /media`, when they ask
 - Changes to the rating rules: the 1–5 scale, and rating only on completed items.
 - Changes to the response body of `GET /media`.
 
-## Open questions
+## Decisions
 
-1. **Parameter names and values?** The names of the query parameters and of their values are part of the public API and are not chosen yet.
-2. **Invalid direction without rating order?** An invalid value answers 400, but a direction without rating order is ignored. Which rule wins for an invalid direction sent without rating order: 400 or ignored?
-3. **Case of values?** Should values in another case, such as `Rating` or `DESC`, be accepted or answer 400? Today the `status` filter accepts only the exact lower-case value.
-4. **Empty value?** Should an empty value, such as a parameter sent with nothing after `=`, mean "not given" or answer 400?
-5. **`PRD.md` update?** `PRD.md` lists sort by rating in open question 4 and states only the newest-first order in rule 12. Should `PRD.md` record the decisions in this spec, and who confirms them as the product owner?
+Confirmed by the product owner on 2026-12-21.
+
+1. **Parameter names and values:** `sort=rating` turns on rating order. `order=desc` (highest first, the default) or `order=asc` (lowest first) picks the direction.
+2. **Invalid direction without rating order:** answers 400. Validation runs on every parameter; a valid `order` without `sort` is ignored.
+3. **Case of values:** only the exact lower-case values. `Rating` or `DESC` answers 400, as the `status` filter does.
+4. **Empty value:** `sort=` or `order=` answers 400.
+5. **`PRD.md` update:** rule 12 records these rules; sort by rating is removed from open question 4.
