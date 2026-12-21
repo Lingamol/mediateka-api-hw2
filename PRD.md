@@ -13,7 +13,7 @@ Mediateka is a REST API that lets a person keep a private list of books, movies,
 
 - **Account:** register with email and password, log in, log out, see the current user. A session cookie keeps the user logged in.
 - **Media list:** create, read, update and delete items. Each item has a title, a type, a status, a rating and a completion date.
-- **Browsing:** list one's own items, newest first, with an optional status filter and pages.
+- **Browsing:** list one's own items, newest first or by rating, with an optional status filter and pages.
 
 ## Business rules
 
@@ -33,7 +33,7 @@ Mediateka is a REST API that lets a person keep a private list of books, movies,
 
 ### List
 
-12. Items are sorted by creation time, newest first.
+12. Items are sorted by creation time, newest first. With `sort=rating` they are sorted by rating instead: highest first, or lowest first with `order=asc`. Items without a rating come last in both directions. Items with the same rating, and unrated items, are newest first. `order` without `sort` is ignored. An invalid, empty or differently cased value of `sort` or `order` answers 400. _(confirmed by the product owner)_
 13. Page size is 20 by default and at most 100. A page past the end returns an empty list.
 
 ### Accounts and sessions
@@ -51,7 +51,7 @@ These rules are not decided. The code has a current behaviour, shown in brackets
 1. Can the type of an item change after it is created? _(yes)_
 2. Is the 1-5 whole-number rating scale final? _(yes)_
 3. Is 100 characters the right title limit? Are any characters forbidden? _(100, none forbidden)_
-4. Are more list features needed: filter by type, title search, sort by rating, completion date or title? _(none)_
+4. Are more list features needed: filter by type, title search, sort by completion date or title? _(none)_
 5. Are 20 per page and a maximum of 100 the right values? _(yes)_
 6. Password rules beyond 8 characters, including a maximum length? _(none; bcrypt ignores bytes past 72)_
 7. Are email verification, password change or reset, and account deletion needed? _(none)_

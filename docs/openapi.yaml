@@ -153,6 +153,8 @@ paths:
       summary: List own items
       description: |
         Returns the current user's items, newest first (by creation time). Page size is 20 by default and at most 100. A page past the end returns an empty `items` list. Unknown query parameters are ignored.
+
+        With `sort=rating` the items are ordered by rating: highest first by default, or lowest first with `order=asc`. Items without a rating (`planned`, `in_progress`, and `completed` items with no rating) always come last, in both directions. Items with the same rating, and items without a rating, are ordered newest first. Rating order hides no item: `totalItems` and `totalPages` are the same as without it. `order` without `sort` is ignored, but an invalid `order` value still answers 400. Values are case-sensitive; an empty value answers 400.
       operationId: listMedia
       parameters:
         - name: status
@@ -160,6 +162,19 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: Turns on rating order. Without it the list is newest first.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: Direction of rating order. `desc` is highest rating first, `asc` is lowest first. Used only with `sort=rating`.
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
         - name: page
           in: query
           schema:
@@ -205,6 +220,30 @@ paths:
                     perPage: 2
                     totalItems: 44
                     totalPages: 22
+                lowestRatingFirst:
+                  summary: "?status=completed&sort=rating&order=asc&perPage=2"
+                  value:
+                    items:
+                      - id: 12
+                        title: Twilight
+                        type: book
+                        status: completed
+                        rating: 1
+                        completedAt: "2026-11-02T18:30:00.000Z"
+                        createdAt: "2026-10-28T10:00:00.000Z"
+                        updatedAt: "2026-11-02T18:30:00.000Z"
+                      - id: 30
+                        title: Cats
+                        type: movie
+                        status: completed
+                        rating: 2
+                        completedAt: "2026-12-01T20:00:00.000Z"
+                        createdAt: "2026-11-30T09:00:00.000Z"
+                        updatedAt: "2026-12-01T20:00:00.000Z"
+                    page: 1
+                    perPage: 2
+                    totalItems: 20
+                    totalPages: 10
                 pastTheEnd:
                   summary: "?page=999"
                   value:
