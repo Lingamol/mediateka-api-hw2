@@ -40,4 +40,5 @@ npm run format:check
 - Body schemas are `z.strictObject`: an unknown key returns 400. The list query schema is a plain `z.object`: unknown query params are ignored.
 - `updateMediaSchema` has a refine with `when`, so the "at least one field" error appears only when the body has no other errors. Keep the `when` if you add fields.
 - `ratingSchema` is not nullable on purpose: `PATCH { "rating": null }` returns 400 (see `PRD.md`).
+- When you add, remove or change an endpoint, update `docs/openapi.yaml` in the same change. `src/docs/openapi.test.ts` fails when routes and paths differ, but it does not compare fields.
 - `npm run format` and `npm run db:reset` change files: `db:reset` deletes all data in `dev.db`.

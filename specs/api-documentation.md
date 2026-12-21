@@ -15,6 +15,7 @@ A client developer learns the whole API from one place: an OpenAPI description i
 - Both work in every `NODE_ENV` (`development`, `test`, `production`).
 - Both are public: no session is needed.
 - The page loads fully with no internet access: none of its files come from an outside server.
+- Any other path under `/docs`, such as `/docs/foo`, answers the usual 404 `{ "message": "Route not found" }`.
 
 ### Trying requests
 
@@ -22,6 +23,7 @@ A client developer learns the whole API from one place: an OpenAPI description i
 - The description names the server by the relative URL `/`, so requests reach the server on any `PORT`.
 - After the reader sends `POST /auth/login` from the page, the session cookie is set and the protected requests from the page succeed.
 - The description tells the reader this order: log in first, then call the other endpoints.
+- The login entry warns that in `production` the session cookie works only over HTTPS.
 
 ### Content
 
@@ -32,6 +34,7 @@ A client developer learns the whole API from one place: an OpenAPI description i
 - Each entry states the business rules from `PRD.md` that apply to it, in one or two sentences beside the endpoint or the field. Every rule in `PRD.md` sections "Media items", "List" and "Accounts and sessions" appears at least once.
 - Each entry has request and response examples. The examples use the demo user `demo@example.com`.
 - Where `PRD.md` lists a rule as an open question, the description states the current behaviour as plain fact, with no "temporary" mark. The one exception is the 400 note above.
+- The description shows API version `1.0.0`. Whoever changes the API changes the version by hand in the same change.
 
 ### Checks
 
@@ -69,12 +72,9 @@ A client developer learns the whole API from one place: an OpenAPI description i
 - API versions, such as a `/v1` prefix.
 - Generated client libraries.
 - Checks that compare request and response fields between the code and the description; the test compares method and path pairs only.
+- `GET /docs` and `GET /docs/openapi.yaml` themselves are not in the description, and the route test does not count them.
+- The 404 `{ "message": "Route not found" }` answer for a path that does not exist is not in the description.
 
 ## Open questions
 
 1. **Forbid changing the type?** During the interview the product owner first asked to forbid changing the type of an item, then accepted describing the current behaviour. Should a separate ROADMAP task forbid it? Until decided, the description says the type can change.
-2. **`/docs` in the description:** should `docs/openapi.yaml` describe `GET /docs` and `GET /docs/openapi.yaml` themselves? This decides whether the route test counts them.
-3. **Unknown routes:** should the description document the 404 `{ "message": "Route not found" }` answer for a path that does not exist?
-4. **Production over plain HTTP:** in `production` the session cookie is sent only over HTTPS, so "Try it out" cannot keep a session on a plain HTTP server. Is that acceptable, or should the description warn about it?
-5. **API version in the description:** which version number does the description show, and who changes it when the API changes?
-6. **Other paths under `/docs`:** what should a request to an unknown path under `/docs`, such as `/docs/foo`, return?

@@ -43,6 +43,12 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API documentation
+
+With the server running, open `http://localhost:3000/docs` for the Swagger UI page. The OpenAPI description is in `docs/openapi.yaml`, also served at `http://localhost:3000/docs/openapi.yaml`.
+
+To send requests from the page, call `POST /auth/login` first. The browser then keeps the session cookie for the other requests.
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:
