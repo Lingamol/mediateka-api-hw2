@@ -155,8 +155,15 @@ paths:
         Returns the current user's items, newest first (by creation time). Page size is 20 by default and at most 100. A page past the end returns an empty `items` list. Unknown query parameters are ignored.
 
         With `sort=rating` the items are ordered by rating: highest first by default, or lowest first with `order=asc`. Items without a rating (`planned`, `in_progress`, and `completed` items with no rating) always come last, in both directions. Items with the same rating, and items without a rating, are ordered newest first. Rating order hides no item: `totalItems` and `totalPages` are the same as without it. `order` without `sort` is ignored, but an invalid `order` value still answers 400. Values are case-sensitive; an empty value answers 400.
+
+        With `type` the list holds only items of that type. One request filters by one type. `type` works together with `status`, `sort`, `order`, `page` and `perPage`; `totalItems` and `totalPages` count only the matching items. An unknown, empty, differently cased or repeated `type` answers 400.
       operationId: listMedia
       parameters:
+        - name: type
+          in: query
+          description: Return only items of this type. Give it at most once.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           description: Return only items with this status.
