@@ -63,7 +63,7 @@ A client developer learns the whole API from one place: an OpenAPI description i
   - Another user's item answers 404, as if it does not exist.
   - A page past the end of the list returns an empty list.
   - A failed login gives the same answer for an unknown email and a wrong password.
-  - The type of an item can change after creation (current behaviour, `PRD.md` open question 1).
+  - The type of an item can change after creation (`PRD.md` rule 1).
 
 ## Out of scope
 
@@ -76,6 +76,8 @@ A client developer learns the whole API from one place: an OpenAPI description i
 - `GET /docs` and `GET /docs/openapi.yaml` themselves are not in the description, and the route test does not count them.
 - The 404 `{ "message": "Route not found" }` answer for a path that does not exist is not in the description.
 
-## Open questions
+## Decisions
 
-1. **Forbid changing the type?** During the interview the product owner first asked to forbid changing the type of an item, then accepted describing the current behaviour. Should a separate ROADMAP task forbid it? Until decided, the description says the type can change.
+Decided by the product owner on 2026-12-22.
+
+1. **Changing the type:** the type of an item can change after it is created. During the interview the product owner first asked to forbid it, then decided to keep the current behaviour. No ROADMAP task forbids it. `PRD.md` rule 1 records the rule, and open question 1 is marked as decided.
