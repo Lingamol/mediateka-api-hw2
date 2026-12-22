@@ -52,7 +52,7 @@ Confirmed by the product owner on 2026-12-21, unless a `PRD.md` rule is named.
 - Title search and any other new filter.
 - Counts of items per type, such as `{ book: 3, movie: 5 }`.
 - Changes to the other media endpoints: create, read, update and delete work as today.
-- `PRD.md` open question 1: whether the type of an item can change after it is created. It stays open.
+- Whether the type of an item can change after it is created. This task does not decide it. It was decided later, on 2026-12-22: the type can change (`PRD.md` rule 1, `specs/api-docs.md` "Decisions").
 - The rest of `PRD.md` open question 4: title search and sort by completion date or title stay open.
 
 ## Decisions

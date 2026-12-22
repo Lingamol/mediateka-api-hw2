@@ -7,6 +7,7 @@ REST API for a personal list of books, movies, series and games. Setup, scripts 
 - `PRD.md`: product scope, business rules and open questions. Read it before you change what the API accepts, returns or stores, and before you add a feature.
 - `ROADMAP.md`: planned tasks in priority order. Read it before you pick the next task or add a feature.
 - `specs/`: one spec per feature: behaviour, edge cases, scope, open questions. Read the feature's spec before you implement or change that feature.
+- `docs/openapi.yaml`: the public API contract (OpenAPI 3.1), served at `/docs` (Swagger UI) and `/docs/openapi.yaml`. Read it to learn the current request and response shapes, status codes and error formats before you change an endpoint. Update it in the same change when you add, remove or change an endpoint, a request field, a query param, a response field, a status code or an error message.
 
 ## Reuse before you write
 
